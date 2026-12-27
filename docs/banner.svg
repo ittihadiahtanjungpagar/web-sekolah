@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="Laman Web Sekolah">
+<rect width="1200" height="360" rx="20" fill="#123c2d"/>
+<g fill="#fff" font-family="Segoe UI,Arial,sans-serif">
+<text x="70" y="160" font-size="56" font-weight="700">Laman Web Sekolah</text>
+<text x="72" y="215" font-size="26" fill="#c9a24b">Astro · Pages CMS · GitHub Pages</text></g>
+<circle cx="1080" cy="80" r="34" fill="#c9a24b"/>
+<g fill="#f1f6f3"><path d="M760 180h320v120H760z"/><path d="M860 180l60-70 60 70v120H860z"/></g>
+<path d="M845 190l75-90 75 90" fill="none" stroke="#c9a24b" stroke-width="12"/>
+<path d="M920 100V55h45v25h-45" fill="none" stroke="#c9a24b" stroke-width="6"/>
+<circle cx="920" cy="170" r="18" fill="#c9a24b"/>
+<g fill="#123c2d"><path d="M897 300v-55a23 23 0 0 1 46 0v55z"/><path d="M785 210h30v35h-30zm45 0h30v35h-30zm150 0h30v35h-30zm45 0h30v35h-30z"/></g>
+<path d="M720 300h400" stroke="#c9a24b" stroke-width="8"/>
+</svg>
