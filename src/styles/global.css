@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--latar);color:var(--teks);font:1rem/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
 a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;border-radius:.5rem}
-:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+:focus-visible{outline:3px solid var(--hijau);outline-offset:2px}
 header,section,.hero,.pantas,footer{padding-inline:max(1.25rem,calc((100% - 70rem)/2))}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:.75rem;border-bottom:3px solid var(--emas)}
 .jenama{display:flex;align-items:center;gap:.5rem;text-decoration:none}.jenama img{width:3rem}

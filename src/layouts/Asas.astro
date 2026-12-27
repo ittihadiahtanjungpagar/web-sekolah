@@ -12,8 +12,8 @@ const menu = [['Utama','/'],['Profil',[['Profil Sekolah','/profil/'],['Carta Org
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"></head>
 <body>
 <header><a class="jenama" href={url('/')}>{s.logo && <img src={url(s.logo)} alt="">}<b>{s.nama}</b></a>
-<button id="buka" aria-expanded="false">Menu</button>
-<nav>{menu.map(([t, p]) => Array.isArray(p)
+<button id="buka" aria-expanded="false" aria-controls="main-menu">Menu</button>
+<nav id="main-menu">{menu.map(([t, p]) => Array.isArray(p)
   ? <details name="menu"><summary>{t}</summary><div>{p.map(([a, b]) => <a href={url(b)}>{a}</a>)}</div></details>
   : <a href={url(p)}>{t}</a>)}
 <a class="butang" href={url('/kemasukan/')}>Kemasukan</a></nav></header>
