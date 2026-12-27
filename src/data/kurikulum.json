@@ -2,15 +2,29 @@
   "tajuk": "Kurikulum",
   "item": [
     {
-      "tajuk": "Aliran pengajian",
-      "keterangan": "[ISI: keterangan]",
+      "tajuk": "Peringkat",
+      "keterangan": "Tahun 1 hingga Tingkatan 5",
       "gambar": "",
       "fail": "",
       "pautan": ""
     },
     {
-      "tajuk": "Mata pelajaran",
-      "keterangan": "[ISI: keterangan]",
+      "tajuk": "Mata pelajaran akademik",
+      "keterangan": "Bahasa Melayu, Bahasa Inggeris, Matematik, Sains, Sejarah, Geografi dan Kemahiran Hidup.",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    },
+    {
+      "tajuk": "Arab dan ugama",
+      "keterangan": "Al-Quran, Tajwid, Bahasa Arab, Balaghah, Nahu dan Saraf, Tauhid, Akhlak dan Khat.",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    },
+    {
+      "tajuk": "Penilaian",
+      "keterangan": "Ujian Metrik (Darjah 4)\nUPKK (Darjah 5)\nUPSRA (Darjah 6)\nPMRU (Tingkatan 2)\nPsikometrik (Tingkatan 3)\nSMU (Tingkatan 4)\nSPM (Tingkatan 5)",
       "gambar": "",
       "fail": "",
       "pautan": ""

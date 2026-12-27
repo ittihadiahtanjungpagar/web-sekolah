@@ -2,29 +2,50 @@
   "tajuk": "Profil Sekolah",
   "item": [
     {
+      "tajuk": "Maklumat asas",
+      "keterangan": "Nama lain: SMU(A) Al-Ittihadiah (asalnya Madrasah Al-Ittihadiah)\nJenis: Sekolah menengah ugama (Arab) di bawah Yayasan Islam Kelantan (YIK)\nPeringkat: Tahun 1 hingga Tingkatan 5\nAlamat: Tanjung Pagar, Ketereh, 16450 Kota Bharu, Kelantan (Mukim Belukar Luas)",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    },
+    {
       "tajuk": "Sejarah",
-      "keterangan": "[ISI: keterangan]",
+      "keterangan": "1957: Diasaskan atas usaha Tuan Guru Haji Che Mat bersama penduduk Mukim Badak, Serendah dan Belukar Luas, di atas tanah wakaf.\n1959: Dibuka secara rasmi dengan kira-kira 170 pelajar dan 5 guru. Pengetua pertama ialah Ustaz Haji Idris bin Salleh.\n1970: Hampir ditutup, lalu dibangunkan semula oleh Ustaz Abdul Mutalib bin Idris dan jawatankuasa.\n1974: Kelas Tingkatan 1 hingga 3 dan peperiksaan SRP diperkenalkan.\n1985: YIK menghantar Ustaz Murad bin Mat Amin sebagai mudir.\n1990-an: Pembangunan fizikal diteruskan di bawah Ustaz Mustafa Yusuf.\n2025: Tersenarai sebagai sekolah rintis ketujuh daripada sepuluh bagi Dasar Pendidikan Rabbani Kelantan (DPRK).",
       "gambar": "",
       "fail": "",
       "pautan": ""
     },
     {
       "tajuk": "Visi",
-      "keterangan": "[ISI: keterangan]",
+      "keterangan": "Peneraju Kecemerlangan Pendidikan Islam Dan Bahasa Arab.",
       "gambar": "",
       "fail": "",
       "pautan": ""
     },
     {
       "tajuk": "Misi",
-      "keterangan": "[ISI: keterangan]",
+      "keterangan": "Melahirkan muslim yang beriman, berakhlak mulia, berilmu pengetahuan, beramal soleh dan layak berkhidmat untuk membangun keluarga, masyarakat, negara dan ummah.",
       "gambar": "",
       "fail": "",
       "pautan": ""
     },
     {
       "tajuk": "Moto",
-      "keterangan": "[ISI: keterangan]",
+      "keterangan": "Ilmu Cahaya Kehidupan (العلم نور الحياة)",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    },
+    {
+      "tajuk": "Nilai teras",
+      "keterangan": "Ilmu, Adab, Amal",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    },
+    {
+      "tajuk": "Kemudahan",
+      "keterangan": "Bilik darjah (termasuk tiga bilik sementara tambahan), Dewan Blok Zaid, Dewan Blok Umar, Bilik Gerakan, Astaka, tempat wuduk lelaki dan perempuan, serta kantin.",
       "gambar": "",
       "fail": "",
       "pautan": ""

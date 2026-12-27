@@ -1,24 +1,24 @@
 {
-  "pengenalan": "[ISI: pengenalan ringkas sekolah]",
+  "pengenalan": "SMU(A) Ittihadiah Tanjung Pagar ialah sekolah menengah ugama (Arab) di bawah Yayasan Islam Kelantan (YIK). Sekolah ini merangkumi Tahun 1 hingga Tingkatan 5 dan mempunyai lebih 700 warga sekolah.",
   "gambar": "",
   "aliran": [
     {
-      "tajuk": "Aliran agama",
-      "keterangan": "[ISI: keterangan]",
+      "tajuk": "Akademik",
+      "keterangan": "Bahasa Melayu, Bahasa Inggeris, Matematik, Sains, Sejarah, Geografi dan Kemahiran Hidup.",
       "gambar": "",
       "fail": "",
       "pautan": ""
     },
     {
-      "tajuk": "Aliran akademik",
-      "keterangan": "[ISI: keterangan]",
+      "tajuk": "Arab dan ugama",
+      "keterangan": "Al-Quran, Tajwid, Bahasa Arab, Balaghah, Nahu dan Saraf, Tauhid, Akhlak dan Khat.",
       "gambar": "",
       "fail": "",
       "pautan": ""
     },
     {
       "tajuk": "Kokurikulum",
-      "keterangan": "[ISI: keterangan]",
+      "keterangan": "Badan beruniform, kelab dan persatuan, sukan serta badan kepimpinan murid.",
       "gambar": "",
       "fail": "",
       "pautan": ""
@@ -26,15 +26,22 @@
   ],
   "statistik": [
     {
-      "tajuk": "Murid",
-      "keterangan": "[ISI]",
+      "tajuk": "Warga sekolah",
+      "keterangan": "Lebih 700 orang",
       "gambar": "",
       "fail": "",
       "pautan": ""
     },
     {
-      "tajuk": "Guru",
-      "keterangan": "[ISI]",
+      "tajuk": "Ditubuhkan",
+      "keterangan": "1957",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    },
+    {
+      "tajuk": "Peringkat",
+      "keterangan": "Tahun 1 hingga Tingkatan 5",
       "gambar": "",
       "fail": "",
       "pautan": ""

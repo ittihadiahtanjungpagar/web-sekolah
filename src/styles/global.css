@@ -1,12 +1,9 @@
 :root{--hijau:#123c2d;--emas:#c9a24b;--latar:#fff;--lembut:#f1f6f3;--teks:#17251f}
-body.kontras{--latar:#000;--lembut:#000;--teks:#fff;--hijau:#000;--emas:#ff0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--latar);color:var(--teks);font:1rem/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
 a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;border-radius:.5rem}
 :focus-visible{outline:3px solid var(--emas);outline-offset:2px}
-.alat,header,section,.hero,.pantas,footer{padding-inline:max(1.25rem,calc((100% - 70rem)/2))}
-.alat{display:flex;gap:.4rem;justify-content:flex-end;background:var(--hijau);padding-block:.3rem}
-.alat button{background:none;color:#fff;border:1px solid #fff;border-radius:4px}
+header,section,.hero,.pantas,footer{padding-inline:max(1.25rem,calc((100% - 70rem)/2))}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:.75rem;border-bottom:3px solid var(--emas)}
 .jenama{display:flex;align-items:center;gap:.5rem;text-decoration:none}.jenama img{width:3rem}
 nav{display:flex;gap:1.25rem;align-items:center;font-weight:600}

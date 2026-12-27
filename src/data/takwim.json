@@ -1,3 +1,46 @@
 {
-  "acara": []
+  "acara": [
+    {
+      "tarikh": "2026-07-16",
+      "tarikhAkhir": "",
+      "acara": "Mesyuarat Agung PIBG",
+      "catatan": ""
+    },
+    {
+      "tarikh": "2026-08-27",
+      "tarikhAkhir": "2026-08-29",
+      "acara": "Lawatan ke Langkawi",
+      "catatan": ""
+    },
+    {
+      "tarikh": "2026-09-01",
+      "tarikhAkhir": "",
+      "acara": "Lawatan ke Kuala Lumpur",
+      "catatan": ""
+    },
+    {
+      "tarikh": "2026-09-21",
+      "tarikhAkhir": "",
+      "acara": "Karnival STEM",
+      "catatan": ""
+    },
+    {
+      "tarikh": "2026-10-10",
+      "tarikhAkhir": "",
+      "acara": "Majlis Restu Ilmu",
+      "catatan": ""
+    },
+    {
+      "tarikh": "2026-12-29",
+      "tarikhAkhir": "",
+      "acara": "Pendaftaran pelajar baharu 2027",
+      "catatan": "Hadir 8.00–8.30 pagi; ujian Tingkatan 1; pendaftaran bermula 10.00 pagi."
+    },
+    {
+      "tarikh": "2026-12-30",
+      "tarikhAkhir": "",
+      "acara": "Pendaftaran pelajar sedia ada 2027",
+      "catatan": "Hadir 8.00–8.30 pagi; pendaftaran di kelas 9.00 pagi–12.00 tengah hari."
+    }
+  ]
 }

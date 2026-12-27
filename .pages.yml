@@ -109,6 +109,11 @@
           "name": "facebook",
           "label": "Pautan Facebook",
           "type": "string"
+        },
+        {
+          "name": "tiktok",
+          "label": "Pautan TikTok",
+          "type": "string"
         }
       ]
     },
@@ -468,6 +473,59 @@
       "label": "Hal Ehwal Murid",
       "type": "file",
       "path": "src/data/hem.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "tajuk",
+          "label": "Tajuk halaman",
+          "type": "string"
+        },
+        {
+          "name": "item",
+          "label": "Kandungan",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "tajuk",
+              "label": "Tajuk / Jawatan",
+              "type": "string"
+            },
+            {
+              "name": "keterangan",
+              "label": "Keterangan / Nama",
+              "type": "text"
+            },
+            {
+              "name": "gambar",
+              "label": "Gambar",
+              "type": "image",
+              "options": {
+                "media": "images"
+              }
+            },
+            {
+              "name": "fail",
+              "label": "Fail PDF",
+              "type": "file",
+              "options": {
+                "media": "files"
+              }
+            },
+            {
+              "name": "pautan",
+              "label": "Pautan",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kokurikulum",
+      "label": "Kokurikulum",
+      "type": "file",
+      "path": "src/data/kokurikulum.json",
       "format": "json",
       "fields": [
         {

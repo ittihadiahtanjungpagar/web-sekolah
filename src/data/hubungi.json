@@ -2,18 +2,53 @@
   "tajuk": "Hubungi",
   "item": [
     {
+      "tajuk": "Alamat",
+      "keterangan": "Tanjung Pagar, Ketereh, 16450 Kota Bharu, Kelantan (Mukim Belukar Luas)",
+      "gambar": "",
+      "fail": "",
+      "pautan": "https://www.google.com/maps/search/?api=1&query=5.9587046,102.2216151"
+    },
+    {
+      "tajuk": "Telefon",
+      "keterangan": "013-6573269",
+      "gambar": "",
+      "fail": "",
+      "pautan": "tel:0136573269"
+    },
+    {
+      "tajuk": "E-mel",
+      "keterangan": "smuaitp@gmail.com",
+      "gambar": "",
+      "fail": "",
+      "pautan": "mailto:smuaitp@gmail.com"
+    },
+    {
+      "tajuk": "E-mel kedua",
+      "keterangan": "ittihadiahtanjungpagar@gmail.com",
+      "gambar": "",
+      "fail": "",
+      "pautan": "mailto:ittihadiahtanjungpagar@gmail.com"
+    },
+    {
       "tajuk": "Waktu pejabat",
-      "keterangan": "[ISI: keterangan]",
+      "keterangan": "8.00 pagi hingga 3.00 petang",
       "gambar": "",
       "fail": "",
       "pautan": ""
     },
     {
-      "tajuk": "Peta lokasi",
-      "keterangan": "[ISI: keterangan]",
+      "tajuk": "Pejabat YIK",
+      "keterangan": "09-712 6315 · yik@kelantan.gov.my",
       "gambar": "",
       "fail": "",
-      "pautan": ""
+      "pautan": "tel:097126315"
+    },
+    {
+      "tajuk": "TikTok",
+      "keterangan": "@smu.ittihadiah",
+      "gambar": "",
+      "fail": "",
+      "pautan": "https://www.tiktok.com/@smu.ittihadiah"
     }
   ]
 }
