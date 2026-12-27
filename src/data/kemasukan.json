@@ -1,0 +1,29 @@
+{
+  "status": "Ditutup",
+  "tarikhTutup": "",
+  "pautanPortal": "",
+  "syarat": [
+    "[ISI: syarat]"
+  ],
+  "langkah": [
+    "Isi permohonan",
+    "Temuduga",
+    "Keputusan"
+  ],
+  "dokumen": [
+    "[ISI: dokumen]"
+  ],
+  "tarikhPenting": [
+    "[ISI: tarikh]"
+  ],
+  "yuran": "",
+  "soalan": [
+    {
+      "tajuk": "Bagaimana cara memohon?",
+      "keterangan": "[ISI: jawapan]",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    }
+  ]
+}

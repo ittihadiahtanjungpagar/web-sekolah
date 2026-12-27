@@ -1,0 +1,7 @@
+---
+import Asas from '../../layouts/Asas.astro';
+import Kad from '../../layouts/Kad.astro';
+import { semuaBerita } from '../../berita.js';
+const senarai = (await semuaBerita()).map(b => ({ tajuk: b.data.tajuk, keterangan: b.data.ringkasan, gambar: b.data.gambar, pautan: `/berita/${b.id}/` }));
+---
+<Asas tajuk="Berita"><section><h1>Berita</h1><Kad senarai={senarai} /></section></Asas>

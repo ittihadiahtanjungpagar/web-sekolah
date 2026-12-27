@@ -1,0 +1,10 @@
+---
+import Asas from '../layouts/Asas.astro';
+import t from '../data/takwim.json';
+const tkh = d => d ? new Date(d).toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+const acara = [...(t.acara || [])].sort((a, b) => String(a.tarikh).localeCompare(String(b.tarikh)));
+---
+<Asas tajuk="Takwim"><section><h1>Takwim</h1>
+{acara.length ? <div class="skrol"><table><tr><th>Tarikh</th><th>Acara</th><th>Catatan</th></tr>
+{acara.map(a => <tr><td>{tkh(a.tarikh)}{a.tarikhAkhir && ` – ${tkh(a.tarikhAkhir)}`}</td><td>{a.acara}</td><td>{a.catatan}</td></tr>)}</table></div>
+: <p>Belum ada maklumat buat masa ini.</p>}</section></Asas>

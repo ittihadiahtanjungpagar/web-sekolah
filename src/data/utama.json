@@ -1,0 +1,44 @@
+{
+  "pengenalan": "[ISI: pengenalan ringkas sekolah]",
+  "gambar": "",
+  "aliran": [
+    {
+      "tajuk": "Aliran agama",
+      "keterangan": "[ISI: keterangan]",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    },
+    {
+      "tajuk": "Aliran akademik",
+      "keterangan": "[ISI: keterangan]",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    },
+    {
+      "tajuk": "Kokurikulum",
+      "keterangan": "[ISI: keterangan]",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    }
+  ],
+  "statistik": [
+    {
+      "tajuk": "Murid",
+      "keterangan": "[ISI]",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    },
+    {
+      "tajuk": "Guru",
+      "keterangan": "[ISI]",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    }
+  ],
+  "galeri": []
+}

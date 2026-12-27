@@ -1,0 +1,9 @@
+---
+import { url } from '../url.js';
+const { senarai = [] } = Astro.props;
+---
+{senarai?.length ? <div class="grid">{senarai.map(x => <article>
+  {x.gambar && <img src={url(x.gambar)} alt={x.tajuk}>}
+  <h3>{x.tajuk}</h3><p>{x.keterangan}</p>
+  {x.fail && <a href={url(x.fail)}>Muat turun PDF</a>} {x.pautan && <a href={url(x.pautan)}>Lihat</a>}
+</article>)}</div> : <p>Belum ada maklumat buat masa ini.</p>}

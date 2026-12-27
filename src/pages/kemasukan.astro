@@ -1,0 +1,14 @@
+---
+import Asas from '../layouts/Asas.astro';
+import k from '../data/kemasukan.json';
+import s from '../data/tetapan.json';
+const bahagian = [['Syarat kemasukan', k.syarat], ['Langkah memohon', k.langkah], ['Dokumen diperlukan', k.dokumen], ['Tarikh penting', k.tarikhPenting]];
+---
+<Asas tajuk="Kemasukan"><section><h1>Kemasukan</h1>
+<p><b>Permohonan: {k.status}</b>{k.tarikhTutup && ` (tarikh tutup: ${String(k.tarikhTutup).slice(0, 10)})`}</p>
+{bahagian.map(([t, l]) => l?.length > 0 && <><h2>{t}</h2><ol>{l.map(x => <li>{x}</li>)}</ol></>)}
+{k.yuran && <><h2>Yuran dan asrama</h2><p>{k.yuran}</p></>}
+<h2>Soalan lazim</h2>{k.soalan?.map(q => <details><summary>{q.tajuk}</summary><p>{q.keterangan}</p></details>)}
+<p>Pertanyaan: {s.telefon}</p>
+{k.status === 'Dibuka' && k.pautanPortal && <a class="butang" href={k.pautanPortal}>Mohon Sekarang</a>}
+</section></Asas>

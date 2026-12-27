@@ -1,0 +1,14 @@
+---
+import { render } from 'astro:content';
+import Asas from '../../layouts/Asas.astro';
+import { semuaBerita } from '../../berita.js';
+import { url } from '../../url.js';
+export async function getStaticPaths() {
+  return (await semuaBerita()).map(b => ({ params: { slug: b.id }, props: { b } }));
+}
+const { b } = Astro.props;
+const { Content } = await render(b);
+---
+<Asas tajuk={b.data.tajuk}><section><h1>{b.data.tajuk}</h1><p>{b.data.tarikh.toLocaleDateString('ms-MY')}</p>
+{b.data.gambar && <figure><img src={url(b.data.gambar)} alt={b.data.keteranganGambar || b.data.tajuk}><figcaption>{b.data.keteranganGambar}</figcaption></figure>}
+<Content /></section></Asas>

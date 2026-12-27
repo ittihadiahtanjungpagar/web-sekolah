@@ -1,0 +1,33 @@
+{
+  "tajuk": "Profil Sekolah",
+  "item": [
+    {
+      "tajuk": "Sejarah",
+      "keterangan": "[ISI: keterangan]",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    },
+    {
+      "tajuk": "Visi",
+      "keterangan": "[ISI: keterangan]",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    },
+    {
+      "tajuk": "Misi",
+      "keterangan": "[ISI: keterangan]",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    },
+    {
+      "tajuk": "Moto",
+      "keterangan": "[ISI: keterangan]",
+      "gambar": "",
+      "fail": "",
+      "pautan": ""
+    }
+  ]
+}

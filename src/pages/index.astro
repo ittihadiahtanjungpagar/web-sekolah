@@ -1,0 +1,20 @@
+---
+import Asas from '../layouts/Asas.astro';
+import Kad from '../layouts/Kad.astro';
+import s from '../data/tetapan.json';
+import u from '../data/utama.json';
+import k from '../data/kemasukan.json';
+import { semuaBerita } from '../berita.js';
+import { url } from '../url.js';
+const berita = (await semuaBerita()).slice(0, 3).map(b => ({ tajuk: b.data.tajuk, keterangan: b.data.ringkasan, gambar: b.data.gambar, pautan: `/berita/${b.id}/` }));
+---
+<Asas tajuk="Utama">
+<div class="hero"><div><h1>{s.moto}</h1><p>{u.pengenalan}</p><a class="butang" href={url('/profil/')}>Kenali sekolah kami</a></div>
+{u.gambar && <img src={url(u.gambar)} alt={s.nama}>}</div>
+<div class="pantas"><a href={url('/takwim/')}>Takwim</a><a href={url('/muat-turun/')}>Muat Turun</a><a href={url('/hem/')}>Hal Ehwal Murid</a><a href={url('/hubungi/')}>Hubungi</a></div>
+<section><h2>Aliran pengajian</h2><Kad senarai={u.aliran} /></section>
+<section><h2>Sekolah dalam angka</h2><Kad senarai={u.statistik} /></section>
+<section><h2>Galeri aktiviti</h2><Kad senarai={u.galeri} /></section>
+<section><h2>Berita terkini</h2><Kad senarai={berita} /></section>
+<section><h2>Kemasukan: {k.status}</h2><a class="butang" href={url('/kemasukan/')}>Maklumat kemasukan</a></section>
+</Asas>

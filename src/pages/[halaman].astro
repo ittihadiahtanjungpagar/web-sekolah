@@ -1,0 +1,11 @@
+---
+import Asas from '../layouts/Asas.astro';
+import Kad from '../layouts/Kad.astro';
+export function getStaticPaths() {
+  const data = import.meta.glob('../data/*.json', { eager: true });
+  return ['profil','carta-organisasi','pencapaian','kurikulum','hem','muat-turun','hubungi']
+    .map(h => ({ params: { halaman: h }, props: data[`../data/${h}.json`].default }));
+}
+const { tajuk, item } = Astro.props;
+---
+<Asas tajuk={tajuk}><section><h1>{tajuk}</h1><Kad senarai={item} /></section></Asas>

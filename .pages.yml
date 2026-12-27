@@ -1,0 +1,761 @@
+{
+  "media": [
+    {
+      "name": "images",
+      "input": "public/images",
+      "output": "/images"
+    },
+    {
+      "name": "files",
+      "input": "public/files",
+      "output": "/files",
+      "extensions": [
+        "pdf"
+      ]
+    }
+  ],
+  "content": [
+    {
+      "name": "berita",
+      "label": "Berita",
+      "type": "collection",
+      "path": "src/content/berita",
+      "filename": "{year}-{month}-{day}-{primary}.md",
+      "fields": [
+        {
+          "name": "tajuk",
+          "label": "Tajuk",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "tarikh",
+          "label": "Tarikh",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "ringkasan",
+          "label": "Ringkasan",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "gambar",
+          "label": "Gambar",
+          "type": "image",
+          "options": {
+            "media": "images"
+          }
+        },
+        {
+          "name": "keteranganGambar",
+          "label": "Keterangan gambar",
+          "type": "string"
+        },
+        {
+          "name": "draf",
+          "label": "Draf (jangan papar)",
+          "type": "boolean"
+        },
+        {
+          "name": "body",
+          "label": "Isi berita",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "tetapan",
+      "label": "Tetapan sekolah",
+      "type": "file",
+      "path": "src/data/tetapan.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "nama",
+          "label": "Nama sekolah",
+          "type": "string"
+        },
+        {
+          "name": "moto",
+          "label": "Moto",
+          "type": "string"
+        },
+        {
+          "name": "logo",
+          "label": "Gambar",
+          "type": "image",
+          "options": {
+            "media": "images"
+          }
+        },
+        {
+          "name": "alamat",
+          "label": "Alamat",
+          "type": "text"
+        },
+        {
+          "name": "telefon",
+          "label": "Telefon",
+          "type": "string"
+        },
+        {
+          "name": "emel",
+          "label": "E-mel",
+          "type": "string"
+        },
+        {
+          "name": "facebook",
+          "label": "Pautan Facebook",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "utama",
+      "label": "Halaman Utama",
+      "type": "file",
+      "path": "src/data/utama.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "pengenalan",
+          "label": "Pengenalan",
+          "type": "text"
+        },
+        {
+          "name": "gambar",
+          "label": "Gambar",
+          "type": "image",
+          "options": {
+            "media": "images"
+          }
+        },
+        {
+          "name": "aliran",
+          "label": "Aliran pengajian",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "tajuk",
+              "label": "Tajuk / Jawatan",
+              "type": "string"
+            },
+            {
+              "name": "keterangan",
+              "label": "Keterangan / Nama",
+              "type": "text"
+            },
+            {
+              "name": "gambar",
+              "label": "Gambar",
+              "type": "image",
+              "options": {
+                "media": "images"
+              }
+            },
+            {
+              "name": "fail",
+              "label": "Fail PDF",
+              "type": "file",
+              "options": {
+                "media": "files"
+              }
+            },
+            {
+              "name": "pautan",
+              "label": "Pautan",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "statistik",
+          "label": "Statistik",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "tajuk",
+              "label": "Tajuk / Jawatan",
+              "type": "string"
+            },
+            {
+              "name": "keterangan",
+              "label": "Keterangan / Nama",
+              "type": "text"
+            },
+            {
+              "name": "gambar",
+              "label": "Gambar",
+              "type": "image",
+              "options": {
+                "media": "images"
+              }
+            },
+            {
+              "name": "fail",
+              "label": "Fail PDF",
+              "type": "file",
+              "options": {
+                "media": "files"
+              }
+            },
+            {
+              "name": "pautan",
+              "label": "Pautan",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "galeri",
+          "label": "Galeri aktiviti",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "tajuk",
+              "label": "Tajuk / Jawatan",
+              "type": "string"
+            },
+            {
+              "name": "keterangan",
+              "label": "Keterangan / Nama",
+              "type": "text"
+            },
+            {
+              "name": "gambar",
+              "label": "Gambar",
+              "type": "image",
+              "options": {
+                "media": "images"
+              }
+            },
+            {
+              "name": "fail",
+              "label": "Fail PDF",
+              "type": "file",
+              "options": {
+                "media": "files"
+              }
+            },
+            {
+              "name": "pautan",
+              "label": "Pautan",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "profil",
+      "label": "Profil Sekolah",
+      "type": "file",
+      "path": "src/data/profil.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "tajuk",
+          "label": "Tajuk halaman",
+          "type": "string"
+        },
+        {
+          "name": "item",
+          "label": "Kandungan",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "tajuk",
+              "label": "Tajuk / Jawatan",
+              "type": "string"
+            },
+            {
+              "name": "keterangan",
+              "label": "Keterangan / Nama",
+              "type": "text"
+            },
+            {
+              "name": "gambar",
+              "label": "Gambar",
+              "type": "image",
+              "options": {
+                "media": "images"
+              }
+            },
+            {
+              "name": "fail",
+              "label": "Fail PDF",
+              "type": "file",
+              "options": {
+                "media": "files"
+              }
+            },
+            {
+              "name": "pautan",
+              "label": "Pautan",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "carta-organisasi",
+      "label": "Carta Organisasi",
+      "type": "file",
+      "path": "src/data/carta-organisasi.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "tajuk",
+          "label": "Tajuk halaman",
+          "type": "string"
+        },
+        {
+          "name": "item",
+          "label": "Kandungan",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "tajuk",
+              "label": "Tajuk / Jawatan",
+              "type": "string"
+            },
+            {
+              "name": "keterangan",
+              "label": "Keterangan / Nama",
+              "type": "text"
+            },
+            {
+              "name": "gambar",
+              "label": "Gambar",
+              "type": "image",
+              "options": {
+                "media": "images"
+              }
+            },
+            {
+              "name": "fail",
+              "label": "Fail PDF",
+              "type": "file",
+              "options": {
+                "media": "files"
+              }
+            },
+            {
+              "name": "pautan",
+              "label": "Pautan",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pencapaian",
+      "label": "Pencapaian",
+      "type": "file",
+      "path": "src/data/pencapaian.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "tajuk",
+          "label": "Tajuk halaman",
+          "type": "string"
+        },
+        {
+          "name": "item",
+          "label": "Kandungan",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "tajuk",
+              "label": "Tajuk / Jawatan",
+              "type": "string"
+            },
+            {
+              "name": "keterangan",
+              "label": "Keterangan / Nama",
+              "type": "text"
+            },
+            {
+              "name": "gambar",
+              "label": "Gambar",
+              "type": "image",
+              "options": {
+                "media": "images"
+              }
+            },
+            {
+              "name": "fail",
+              "label": "Fail PDF",
+              "type": "file",
+              "options": {
+                "media": "files"
+              }
+            },
+            {
+              "name": "pautan",
+              "label": "Pautan",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kurikulum",
+      "label": "Kurikulum",
+      "type": "file",
+      "path": "src/data/kurikulum.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "tajuk",
+          "label": "Tajuk halaman",
+          "type": "string"
+        },
+        {
+          "name": "item",
+          "label": "Kandungan",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "tajuk",
+              "label": "Tajuk / Jawatan",
+              "type": "string"
+            },
+            {
+              "name": "keterangan",
+              "label": "Keterangan / Nama",
+              "type": "text"
+            },
+            {
+              "name": "gambar",
+              "label": "Gambar",
+              "type": "image",
+              "options": {
+                "media": "images"
+              }
+            },
+            {
+              "name": "fail",
+              "label": "Fail PDF",
+              "type": "file",
+              "options": {
+                "media": "files"
+              }
+            },
+            {
+              "name": "pautan",
+              "label": "Pautan",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hem",
+      "label": "Hal Ehwal Murid",
+      "type": "file",
+      "path": "src/data/hem.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "tajuk",
+          "label": "Tajuk halaman",
+          "type": "string"
+        },
+        {
+          "name": "item",
+          "label": "Kandungan",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "tajuk",
+              "label": "Tajuk / Jawatan",
+              "type": "string"
+            },
+            {
+              "name": "keterangan",
+              "label": "Keterangan / Nama",
+              "type": "text"
+            },
+            {
+              "name": "gambar",
+              "label": "Gambar",
+              "type": "image",
+              "options": {
+                "media": "images"
+              }
+            },
+            {
+              "name": "fail",
+              "label": "Fail PDF",
+              "type": "file",
+              "options": {
+                "media": "files"
+              }
+            },
+            {
+              "name": "pautan",
+              "label": "Pautan",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "muat-turun",
+      "label": "Muat Turun",
+      "type": "file",
+      "path": "src/data/muat-turun.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "tajuk",
+          "label": "Tajuk halaman",
+          "type": "string"
+        },
+        {
+          "name": "item",
+          "label": "Kandungan",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "tajuk",
+              "label": "Tajuk / Jawatan",
+              "type": "string"
+            },
+            {
+              "name": "keterangan",
+              "label": "Keterangan / Nama",
+              "type": "text"
+            },
+            {
+              "name": "gambar",
+              "label": "Gambar",
+              "type": "image",
+              "options": {
+                "media": "images"
+              }
+            },
+            {
+              "name": "fail",
+              "label": "Fail PDF",
+              "type": "file",
+              "options": {
+                "media": "files"
+              }
+            },
+            {
+              "name": "pautan",
+              "label": "Pautan",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hubungi",
+      "label": "Hubungi",
+      "type": "file",
+      "path": "src/data/hubungi.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "tajuk",
+          "label": "Tajuk halaman",
+          "type": "string"
+        },
+        {
+          "name": "item",
+          "label": "Kandungan",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "tajuk",
+              "label": "Tajuk / Jawatan",
+              "type": "string"
+            },
+            {
+              "name": "keterangan",
+              "label": "Keterangan / Nama",
+              "type": "text"
+            },
+            {
+              "name": "gambar",
+              "label": "Gambar",
+              "type": "image",
+              "options": {
+                "media": "images"
+              }
+            },
+            {
+              "name": "fail",
+              "label": "Fail PDF",
+              "type": "file",
+              "options": {
+                "media": "files"
+              }
+            },
+            {
+              "name": "pautan",
+              "label": "Pautan",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "takwim",
+      "label": "Takwim",
+      "type": "file",
+      "path": "src/data/takwim.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "acara",
+          "label": "Acara",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "tarikh",
+              "label": "Tarikh",
+              "type": "date"
+            },
+            {
+              "name": "tarikhAkhir",
+              "label": "Tarikh akhir",
+              "type": "date"
+            },
+            {
+              "name": "acara",
+              "label": "Acara",
+              "type": "string"
+            },
+            {
+              "name": "catatan",
+              "label": "Catatan",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kemasukan",
+      "label": "Kemasukan",
+      "type": "file",
+      "path": "src/data/kemasukan.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "select",
+          "options": {
+            "values": [
+              "Dibuka",
+              "Ditutup"
+            ]
+          }
+        },
+        {
+          "name": "tarikhTutup",
+          "label": "Tarikh tutup",
+          "type": "date"
+        },
+        {
+          "name": "pautanPortal",
+          "label": "Pautan portal rasmi",
+          "type": "string"
+        },
+        {
+          "name": "syarat",
+          "label": "Syarat",
+          "type": "string",
+          "list": true
+        },
+        {
+          "name": "langkah",
+          "label": "Langkah",
+          "type": "string",
+          "list": true
+        },
+        {
+          "name": "dokumen",
+          "label": "Dokumen",
+          "type": "string",
+          "list": true
+        },
+        {
+          "name": "tarikhPenting",
+          "label": "Tarikh penting",
+          "type": "string",
+          "list": true
+        },
+        {
+          "name": "yuran",
+          "label": "Yuran dan asrama",
+          "type": "text"
+        },
+        {
+          "name": "soalan",
+          "label": "Soalan lazim",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "tajuk",
+              "label": "Tajuk / Jawatan",
+              "type": "string"
+            },
+            {
+              "name": "keterangan",
+              "label": "Keterangan / Nama",
+              "type": "text"
+            },
+            {
+              "name": "gambar",
+              "label": "Gambar",
+              "type": "image",
+              "options": {
+                "media": "images"
+              }
+            },
+            {
+              "name": "fail",
+              "label": "Fail PDF",
+              "type": "file",
+              "options": {
+                "media": "files"
+              }
+            },
+            {
+              "name": "pautan",
+              "label": "Pautan",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
