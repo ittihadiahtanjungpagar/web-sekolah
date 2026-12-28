@@ -27,3 +27,12 @@ article p{white-space:pre-line}
 .skrol{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem;border-bottom:1px solid var(--emas)}
 footer{background:var(--hijau);color:#fff;padding-block:2rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5rem}
 .logo-kaki{width:200px;height:200px;object-fit:contain;background:var(--latar);padding:.5rem;border-radius:.5rem}
+.profil h2{font-size:1.4rem}
+.masa{list-style:none;margin:0 0 2.5rem;padding:0;max-width:46rem}
+.masa li{display:grid;grid-template-columns:5.5rem 1fr;gap:1.5rem}
+.masa b{color:var(--hijau);font-size:1.15rem}
+.masa span{position:relative;border-left:2px solid var(--emas);padding:0 0 1.5rem 1.5rem}
+.masa span::before{content:"";position:absolute;left:-7px;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--emas)}
+.baris{display:grid;grid-template-columns:12rem 1fr;gap:1.5rem;padding-block:1.25rem;border-top:1px solid #8884}
+.baris h2,.baris p{margin:0}.baris p{white-space:pre-line;max-width:42rem}
+@media(max-width:40rem){.baris{grid-template-columns:1fr;gap:.25rem}.masa li{grid-template-columns:4.5rem 1fr;gap:.75rem}}

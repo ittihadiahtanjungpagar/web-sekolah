@@ -1,0 +1,18 @@
+---
+import Asas from '../layouts/Asas.astro';
+import data from '../data/profil.json';
+const isSejarah = x => x.tajuk.trim().toLowerCase() === 'sejarah';
+const sejarah = data.item.find(isSejarah);
+const lain = data.item.filter(x => !isSejarah(x));
+// Setiap baris "Tahun: peristiwa" menjadi satu titik pada garis masa
+const masa = (sejarah?.keterangan || '').split('\n').filter(Boolean).map(b => {
+  const i = b.indexOf(':');
+  return i > 0 ? [b.slice(0, i), b.slice(i + 1).trim()] : ['', b];
+});
+---
+<Asas tajuk={data.tajuk}><section class="profil">
+  <h1>{data.tajuk}</h1>
+  {masa.length > 0 && <><h2>Sejarah</h2>
+    <ol class="masa">{masa.map(([tahun, teks]) => <li><b>{tahun}</b><span>{teks}</span></li>)}</ol></>}
+  {lain.map(x => <div class="baris"><h2>{x.tajuk}</h2><p>{x.keterangan}</p></div>)}
+</section></Asas>
