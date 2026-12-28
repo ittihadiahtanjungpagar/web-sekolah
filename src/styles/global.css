@@ -3,15 +3,19 @@
 body{margin:0;background:var(--latar);color:var(--teks);font:1rem/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
 a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;border-radius:.5rem}
 :focus-visible{outline:3px solid var(--hijau);outline-offset:2px}
-header,section,.hero,.pantas,footer{padding-inline:max(1.25rem,calc((100% - 70rem)/2))}
+header,section,.hero,.pantas,footer,.remah{padding-inline:max(1.25rem,calc((100% - 70rem)/2))}
+.remah{padding-block:.5rem;font-size:.875rem;border-bottom:1px solid var(--lembut)}
+.remah ol{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.remah li+li::before{content:"›\00a0";color:var(--emas)}
+.remah a{text-decoration:none}.remah a:hover{text-decoration:underline}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:.75rem;border-bottom:3px solid var(--emas)}
-.jenama{display:flex;align-items:center;gap:.5rem;text-decoration:none}.jenama img{width:3rem}
-nav{display:flex;gap:1.25rem;align-items:center;font-weight:600}
+.jenama{display:flex;align-items:center;gap:.5rem;text-decoration:none}.jenama img{width:25px;height:25px;object-fit:contain}
+#main-menu{display:flex;gap:1.25rem;align-items:center;font-weight:600}
 nav a{text-decoration:none}
 nav details{position:relative}nav summary{cursor:pointer}
 nav details div{position:absolute;z-index:5;display:grid;gap:.5rem;width:13rem;padding:.75rem;background:var(--latar);border:1px solid var(--emas);border-radius:.5rem}
 #buka{display:none}
-@media(max-width:56rem){#buka{display:block}nav{display:none;width:100%}nav.buka{display:grid}nav details div{position:static;width:auto;margin-top:.5rem}}
+@media(max-width:56rem){#buka{display:block}#main-menu{display:none;width:100%}#main-menu.buka{display:grid}nav details div{position:static;width:auto;margin-top:.5rem}}
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:2rem;align-items:center;padding-block:4rem;background:var(--hijau);color:#fff}
 h1{font-size:clamp(2rem,5vw,3rem);line-height:1.2}
 .butang{display:inline-block;padding:.5rem 1.25rem;background:var(--emas);color:#111;border-radius:2rem;font-weight:800;text-decoration:none}
@@ -21,4 +25,5 @@ section{padding-block:2.5rem}
 article{padding:1.25rem;background:var(--lembut);border-top:4px solid var(--emas);border-radius:.5rem}
 article p{white-space:pre-line}
 .skrol{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem;border-bottom:1px solid var(--emas)}
-footer{background:var(--hijau);color:#fff;padding-block:2rem}
+footer{background:var(--hijau);color:#fff;padding-block:2rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5rem}
+.logo-kaki{width:200px;height:200px;object-fit:contain;background:var(--latar);padding:.5rem;border-radius:.5rem}

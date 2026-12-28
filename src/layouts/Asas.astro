@@ -4,6 +4,18 @@ import s from '../data/tetapan.json';
 import { url } from '../url.js';
 const { tajuk } = Astro.props;
 const menu = [['Utama','/'],['Profil',[['Profil Sekolah','/profil/'],['Carta Organisasi','/carta-organisasi/'],['Pencapaian','/pencapaian/']]],['Akademik',[['Kurikulum','/kurikulum/'],['Takwim','/takwim/']]],['Murid',[['Hal Ehwal Murid','/hem/'],['Kokurikulum','/kokurikulum/'],['Muat Turun','/muat-turun/']]],['Berita','/berita/'],['Hubungi','/hubungi/']];
+// Breadcrumb: Utama → induk → halaman semasa (hanya bila bukan laman utama)
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const landasan = Astro.url.pathname.slice(base.length) || '/';
+const induk = { '/carta-organisasi/': ['/profil/', 'Profil'], '/pencapaian/': ['/profil/', 'Profil'] };
+const altLogo = 'Logo ' + s.nama;
+const remah = [{ t: 'Utama', p: '/' }];
+if (landasan !== '/') {
+  if (landasan.startsWith('/berita/') && landasan !== '/berita/') remah.push({ t: 'Berita', p: '/berita/' });
+  const par = induk[landasan];
+  if (par) remah.push({ t: par[1], p: par[0] });
+  remah.push({ t: tajuk, p: landasan });
+}
 ---
 <html lang="ms">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,10 +29,12 @@ const menu = [['Utama','/'],['Profil',[['Profil Sekolah','/profil/'],['Carta Org
   ? <details name="menu"><summary>{t}</summary><div>{p.map(([a, b]) => <a href={url(b)}>{a}</a>)}</div></details>
   : <a href={url(p)}>{t}</a>)}
 <a class="butang" href={url('/kemasukan/')}>Kemasukan</a></nav></header>
+{remah.length > 1 && <nav class="remah" aria-label="Breadcrumb"><ol>{remah.map((r, i) =>
+  <li>{i < remah.length - 1 ? <a href={url(r.p)}>{r.t}</a> : <span aria-current="page">{r.t}</span>}</li>)}</ol></nav>}
 <main><slot /></main>
-<footer><b>{s.nama}</b><p>{s.alamat}<br>{s.telefon} · {s.emel}</p>{s.facebook && <a href={s.facebook}>Facebook</a>} {s.tiktok && <a href={s.tiktok}>TikTok</a>}<p>© {new Date().getFullYear()} {s.nama}</p></footer>
+<footer>{s.logo && <img class="logo-kaki" src={url(s.logo)} alt={altLogo}><div><b>{s.nama}</b><p>{s.alamat}<br>{s.telefon} · {s.emel}</p>{s.facebook && <a href={s.facebook}>Facebook</a>} {s.tiktok && <a href={s.tiktok}>TikTok</a>}<p>© {new Date().getFullYear()} {s.nama}</p></div>}</footer>
 <script>
   const m = document.getElementById('buka')!;
-  m.onclick = () => m.setAttribute('aria-expanded', String(document.querySelector('nav')!.classList.toggle('buka')));
+  m.onclick = () => m.setAttribute('aria-expanded', String(document.getElementById('main-menu')!.classList.toggle('buka')));
 </script>
 </body></html>
