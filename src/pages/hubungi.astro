@@ -1,0 +1,27 @@
+---
+import Asas from '../layouts/Asas.astro';
+import data from '../data/hubungi.json';
+const label = p => p.startsWith('tel:') ? 'Telefon' : p.startsWith('mailto:') ? 'Hantar e-mel' : p.includes('google.com/maps') ? 'Buka peta' : 'Lawati';
+// E-mel dalam teks tanpa pautan sepadan (cth. Pejabat YIK) turut boleh diklik
+const emel = (x) => x.keterangan.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)?.[0];
+---
+<Asas tajuk={data.tajuk}><section class="hubungi">
+  <h1>{data.tajuk}</h1>
+  <dl>{data.item.map(x => <div>
+    <dt>{x.tajuk}</dt>
+    <dd><span>{x.keterangan}</span>
+      <p>{x.pautan && <a href={x.pautan}>{label(x.pautan)}</a>}
+      {emel(x) && !x.pautan?.startsWith('mailto:') && <a href={`mailto:${emel(x)}`}>Hantar e-mel</a>}</p>
+    </dd>
+  </div>)}</dl>
+</section></Asas>
+<style>
+  dl { margin: 0; max-width: 46rem; }
+  dl > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1.1rem; border-top: 1px solid #8884; }
+  dt { font-weight: 800; color: var(--hijau); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  dd p { display: flex; flex-wrap: wrap; gap: .75rem; margin: .5rem 0 0; }
+  dd p:empty { display: none; }
+  dd a { display: inline-block; padding: .35rem 1rem; border: 2px solid var(--emas); border-radius: 2rem; font-weight: 600; text-decoration: none; }
+  @media (max-width: 40rem) { dl > div { grid-template-columns: 1fr; } }
+</style>
