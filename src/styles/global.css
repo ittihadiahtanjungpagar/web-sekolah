@@ -26,7 +26,7 @@ article{padding:1.25rem;background:var(--lembut);border-top:4px solid var(--emas
 article p{white-space:pre-line}
 .skrol{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem;border-bottom:1px solid var(--emas)}
 footer{background:var(--hijau);color:#fff;padding-block:2rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5rem}
-.logo-kaki{width:200px;height:200px;object-fit:contain;background:var(--latar);padding:.5rem;border-radius:.5rem}
+.logo-kaki{width:6rem;height:6rem;object-fit:contain;background:var(--latar);padding:.5rem;border-radius:.5rem}
 .profil h2{font-size:1.4rem}
 .masa{list-style:none;margin:0 0 2.5rem;padding:0;max-width:46rem}
 .masa li{display:grid;grid-template-columns:5.5rem 1fr;gap:1.5rem}

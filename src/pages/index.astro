@@ -7,14 +7,29 @@ import k from '../data/kemasukan.json';
 import { semuaBerita } from '../berita.js';
 import { url } from '../url.js';
 const berita = (await semuaBerita()).slice(0, 3).map(b => ({ tajuk: b.data.tajuk, keterangan: b.data.ringkasan, gambar: b.data.gambar, pautan: `/berita/${b.id}/` }));
+const foto = u.gambar && u.gambar !== s.logo ? u.gambar : ''; // logo tidak dipaparkan sebagai gambar utama
+const pantas = [['Takwim','/takwim/'],['Muat Turun','/muat-turun/'],['Hal Ehwal Murid','/hem/'],['Hubungi','/hubungi/']];
+const buka = k.status === 'Dibuka';
 ---
 <Asas tajuk="Utama">
 <div class="hero"><div><h1>{s.moto}</h1><p>{u.pengenalan}</p><a class="butang" href={url('/profil/')}>Kenali sekolah kami</a></div>
-{u.gambar && <img src={url(u.gambar)} alt={s.nama}>}</div>
-<div class="pantas"><a href={url('/takwim/')}>Takwim</a><a href={url('/muat-turun/')}>Muat Turun</a><a href={url('/hem/')}>Hal Ehwal Murid</a><a href={url('/hubungi/')}>Hubungi</a></div>
-<section><h2>Aliran pengajian</h2><Kad senarai={u.aliran} /></section>
-<section><h2>Sekolah dalam angka</h2><Kad senarai={u.statistik} /></section>
-<section><h2>Galeri aktiviti</h2><Kad senarai={u.galeri} /></section>
-<section><h2>Berita terkini</h2><Kad senarai={berita} /></section>
-<section><h2>Kemasukan: {k.status}</h2><a class="butang" href={url('/kemasukan/')}>Maklumat kemasukan</a></section>
+{foto && <img class="foto" src={url(foto)} alt={`Pemandangan ${s.nama}`}>}</div>
+<nav class="jubin" aria-label="Pautan pantas">{pantas.map(([t, p]) => <a href={url(p)}>{t}</a>)}</nav>
+{u.statistik?.length > 0 && <dl class="angka">{u.statistik.map(x => <div><dt>{x.tajuk}</dt><dd>{x.keterangan}</dd></div>)}</dl>}
+{u.aliran?.length > 0 && <section class="rata"><h2>Aliran pengajian</h2><Kad senarai={u.aliran} /></section>}
+{berita.length > 0 && <section><h2>Berita terkini</h2><Kad senarai={berita} /></section>}
+{u.galeri?.length > 0 && <section><h2>Galeri aktiviti</h2><Kad senarai={u.galeri} /></section>}
+<section class="masuk"><h2>{buka ? 'Permohonan kemasukan dibuka' : 'Permohonan kemasukan ditutup buat masa ini'}</h2>
+<p>Pertanyaan: <a href={`tel:${(s.telefon || '').replace(/[^\d+]/g, '')}`}>{s.telefon}</a></p>
+<a class="butang" href={url('/kemasukan/')}>Maklumat kemasukan</a></section>
 </Asas>
+<style>
+  .foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .jubin { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; padding: 1.25rem max(1.25rem, calc((100% - 70rem) / 2)); background: var(--lembut); }
+  .jubin a { padding: .9rem; text-align: center; background: var(--latar); border-bottom: 3px solid var(--emas); border-radius: .5rem; font-weight: 800; }
+  .angka { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 1.5rem; margin: 0; padding: 2.5rem 1.25rem 0; text-align: center; }
+  .angka div { display: flex; flex-direction: column-reverse; }
+  .angka dd { margin: 0; font-size: clamp(1.5rem, 3.5vw, 2.25rem); font-weight: 800; color: var(--hijau); }
+  .rata :global(.grid) { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .masuk { text-align: center; background: var(--lembut); }
+</style>
