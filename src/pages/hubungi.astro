@@ -1,12 +1,15 @@
 ---
 import Asas from '../layouts/Asas.astro';
 import data from '../data/hubungi.json';
+import { url } from '../url.js';
+const foto = data.item.find(x => x.gambar)?.gambar;
 const label = p => p.startsWith('tel:') ? 'Telefon' : p.startsWith('mailto:') ? 'Hantar e-mel' : p.includes('google.com/maps') ? 'Buka peta' : 'Lawati';
 // E-mel dalam teks tanpa pautan sepadan (cth. Pejabat YIK) turut boleh diklik
 const emel = (x) => x.keterangan.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)?.[0];
 ---
 <Asas tajuk={data.tajuk}><section class="hubungi">
   <h1>{data.tajuk}</h1>
+  {foto && <img class="foto" src={url(foto)} alt="Pemandangan sekolah">}
   <dl>{data.item.map(x => <div>
     <dt>{x.tajuk}</dt>
     <dd><span>{x.keterangan}</span>
@@ -16,6 +19,7 @@ const emel = (x) => x.keterangan.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)?.[0];
   </div>)}</dl>
 </section></Asas>
 <style>
+  .foto { display: block; width: 100%; max-width: 46rem; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 1.5rem; }
   dl { margin: 0; max-width: 46rem; }
   dl > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1.1rem; border-top: 1px solid #8884; }
   dt { font-weight: 800; color: var(--hijau); }
