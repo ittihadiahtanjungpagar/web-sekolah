@@ -746,10 +746,17 @@
           "type": "string"
         },
         {
-          "name": "syarat",
-          "label": "Syarat",
-          "type": "string",
-          "list": true
+          "name": "pengenalan",
+          "label": "Pengenalan",
+          "type": "text"
+        },
+        {
+          "name": "poster",
+          "label": "Poster",
+          "type": "image",
+          "options": {
+            "media": "images"
+          }
         },
         {
           "name": "langkah",
@@ -768,11 +775,6 @@
           "label": "Tarikh penting",
           "type": "string",
           "list": true
-        },
-        {
-          "name": "yuran",
-          "label": "Yuran dan asrama",
-          "type": "text"
         },
         {
           "name": "soalan",

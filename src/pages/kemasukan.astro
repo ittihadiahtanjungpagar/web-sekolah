@@ -2,13 +2,65 @@
 import Asas from '../layouts/Asas.astro';
 import k from '../data/kemasukan.json';
 import s from '../data/tetapan.json';
-const bahagian = [['Syarat kemasukan', k.syarat], ['Langkah memohon', k.langkah], ['Dokumen diperlukan', k.dokumen], ['Tarikh penting', k.tarikhPenting]];
+import { url } from '../url.js';
+
+const dibuka = k.status === 'Dibuka';
+const tarikhTutup = k.tarikhTutup && new Date(k.tarikhTutup).toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const telefon = s.telefon?.replace(/[^\d+]/g, '');
 ---
-<Asas tajuk="Kemasukan"><section><h1>Kemasukan</h1>
-<p><b>Permohonan: {k.status}</b>{k.tarikhTutup && ` (tarikh tutup: ${String(k.tarikhTutup).slice(0, 10)})`}</p>
-{bahagian.map(([t, l]) => l?.length > 0 && <><h2>{t}</h2><ol>{l.map(x => <li>{x}</li>)}</ol></>)}
-{k.yuran && <><h2>Yuran dan asrama</h2><p>{k.yuran}</p></>}
-<h2>Soalan lazim</h2>{k.soalan?.map(q => <details><summary>{q.tajuk}</summary><p>{q.keterangan}</p></details>)}
-<p>Pertanyaan: {s.telefon}</p>
-{k.status === 'Dibuka' && k.pautanPortal && <a class="butang" href={k.pautanPortal}>Mohon Sekarang</a>}
+<Asas tajuk="Kemasukan"><section class="kemasukan">
+  <h1>Kemasukan pelajar baharu</h1>
+  <p class:list={['status', { tutup: !dibuka }]}>
+    Permohonan {dibuka ? 'dibuka' : 'ditutup'}{dibuka && tarikhTutup && ` sehingga ${tarikhTutup}`}
+  </p>
+  {k.pengenalan && <p class="pengenalan">{k.pengenalan}</p>}
+
+  <p class="tindakan">
+    {dibuka && k.pautanPortal && <a class="butang" href={k.pautanPortal}>Mohon sekarang</a>}
+    {telefon && <a class="butang" href={`tel:${telefon}`}>Telefon {s.telefon}</a>}
+    {s.emel && <a class="kedua" href={`mailto:${s.emel}`}>Hantar e-mel</a>}
+  </p>
+
+  {dibuka && k.poster && <img class="poster" src={url(k.poster)} width="1344" height="896"
+    alt={`Poster pengambilan pelajar baharu ${s.nama}. Borang permohonan boleh didapati di Pejabat Sekolah.`} />}
+
+  {k.langkah?.length > 0 && <>
+    <h2>Langkah memohon</h2>
+    <ol class="langkah">{k.langkah.map(x => <li>{x}</li>)}</ol>
+  </>}
+
+  {k.dokumen?.length > 0 && <>
+    <h2>Dokumen diperlukan</h2>
+    <ul>{k.dokumen.map(x => <li>{x}</li>)}</ul>
+  </>}
+
+  {k.tarikhPenting?.length > 0 && <>
+    <h2>Tarikh penting</h2>
+    <ul class="tarikh">{k.tarikhPenting.map(x => <li>{x}</li>)}</ul>
+  </>}
+
+  {k.soalan?.length > 0 && <>
+    <h2>Soalan lazim</h2>
+    {k.soalan.map(q => <details><summary>{q.tajuk}</summary><p>{q.keterangan}</p></details>)}
+  </>}
+
+  <p>Ada pertanyaan lain? <a href={url('/hubungi/')}>Hubungi pihak sekolah</a>.</p>
 </section></Asas>
+
+<style>
+  .kemasukan > * { max-width: 46rem; }
+  h2 { margin-top: 2.5rem; font-size: 1.4rem; color: var(--hijau); }
+  .status { display: inline-block; margin: 0; padding: .25rem 1rem; border-radius: 2rem; background: var(--hijau); color: #fff; font-weight: 600; }
+  .status.tutup { background: #8a2c22; }
+  .tindakan { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  .kedua { display: inline-block; padding: .4rem 1.2rem; border: 2px solid var(--emas); border-radius: 2rem; font-weight: 600; text-decoration: none; }
+  .poster { display: block; width: 100%; height: auto; }
+  .langkah { list-style: none; padding: 0; counter-reset: n; }
+  .langkah li { counter-increment: n; display: flex; align-items: center; gap: 1rem; padding-block: .75rem; border-top: 1px solid #8884; }
+  .langkah li::before { content: counter(n); flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--emas); font-weight: 800; }
+  .tarikh { list-style: none; padding: 0; }
+  .tarikh li { margin-bottom: .75rem; padding: .75rem 1rem; background: var(--lembut); border-left: 4px solid var(--emas); border-radius: .25rem; }
+  details { border-top: 1px solid #8884; padding-block: .75rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { white-space: pre-line; }
+</style>
