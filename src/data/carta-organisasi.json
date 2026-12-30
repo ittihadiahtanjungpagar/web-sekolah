@@ -3,11 +3,13 @@
   "item": [
     {
       "tajuk": "Pengetua",
-      "keterangan": "Ustazah Siti Zainab binti Abdul Wahab"
+      "keterangan": "Ustazah Siti Zainab binti Abdul Wahab",
+      "gambar": "/images/6172635962144398477.jpg"
     },
     {
       "tajuk": "Penolong Kanan Pentadbiran",
-      "keterangan": "Cikgu Anizrafiza binti Zakaria"
+      "keterangan": "Cikgu Anizrafiza binti Zakaria",
+      "gambar": "/images/6172635962144398476.jpg"
     },
     {
       "tajuk": "Penolong Kanan HEM",
@@ -16,7 +18,8 @@
     },
     {
       "tajuk": "Penyelia SRU",
-      "keterangan": "Cikgu Rosniza binti Nawi"
+      "keterangan": "Cikgu Rosniza binti Nawi",
+      "gambar": "/images/6172635962144398475.jpg"
     }
   ]
 }
