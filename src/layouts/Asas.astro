@@ -8,6 +8,8 @@ const menu = [['Utama','/'],['Profil',[['Profil Sekolah','/profil/'],['Carta Org
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const landasan = Astro.url.pathname.slice(base.length) || '/';
 const induk = { '/carta-organisasi/': ['/profil/', 'Profil'], '/pencapaian/': ['/profil/', 'Profil'] };
+const huraian = Astro.props.huraian || `${tajuk} di ${s.nama}. ${s.moto}.`;
+const kanonik = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const altLogo = 'Logo ' + s.nama;
 const remah = [{ t: 'Utama', p: '/' }];
 if (landasan !== '/') {
@@ -19,10 +21,17 @@ if (landasan !== '/') {
 ---
 <html lang="ms">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{tajuk} | {s.nama}</title><meta name="description" content={`${tajuk}, ${s.nama}`}>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"></head>
+<title>{tajuk} | {s.nama}</title><meta name="description" content={huraian}>
+<link rel="canonical" href={kanonik}>
+<meta property="og:type" content="website"><meta property="og:locale" content="ms_MY">
+<meta property="og:title" content={`${tajuk} | ${s.nama}`}><meta property="og:description" content={huraian}><meta property="og:url" content={kanonik}>
+<meta name="theme-color" content="#0b3b2e">
+{s.logo && <link rel="icon" href={url(s.logo)}>}
+<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'School',name:s.nama,address:s.alamat,telephone:s.telefon,email:s.emel}).replace(/</g,'\\u003c')} />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"></head>
 <body>
+<a class="langkau" href="#kandungan">Terus ke kandungan</a>
 <header><a class="jenama" href={url('/')}>{s.logo && <img src={url(s.logo)} alt="">}<b>{s.nama}</b></a>
 <button id="buka" aria-expanded="false" aria-controls="main-menu">Menu</button>
 <nav id="main-menu">{menu.map(([t, p]) => Array.isArray(p)
@@ -31,10 +40,13 @@ if (landasan !== '/') {
 <a class="butang" href={url('/kemasukan/')}>Kemasukan</a></nav></header>
 {remah.length > 1 && <nav class="remah" aria-label="Breadcrumb"><ol>{remah.map((r, i) =>
   <li>{i < remah.length - 1 ? <a href={url(r.p)}>{r.t}</a> : <span aria-current="page">{r.t}</span>}</li>)}</ol></nav>}
-<main><slot /></main>
+<main id="kandungan"><slot /></main>
 <footer>{s.logo && <img class="logo-kaki" src={url(s.logo)} alt={altLogo}><div><b>{s.nama}</b><p>{s.alamat}<br>{s.telefon} · {s.emel}</p>{s.facebook && <a href={s.facebook}>Facebook</a>} {s.tiktok && <a href={s.tiktok}>TikTok</a>}<p>© {new Date().getFullYear()} {s.nama}</p></div>}</footer>
 <script>
   const m = document.getElementById('buka')!;
   m.onclick = () => m.setAttribute('aria-expanded', String(document.getElementById('main-menu')!.classList.toggle('buka')));
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.querySelectorAll('nav details[open]').forEach(d => d.removeAttribute('open'));
+  });
 </script>
 </body></html>

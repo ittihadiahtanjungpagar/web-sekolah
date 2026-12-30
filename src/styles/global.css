@@ -36,3 +36,25 @@ footer{background:var(--hijau);color:#fff;padding-block:2rem;display:flex;flex-d
 .baris{display:grid;grid-template-columns:12rem 1fr;gap:1.5rem;padding-block:1.25rem;border-top:1px solid #8884}
 .baris h2,.baris p{margin:0}.baris p{white-space:pre-line;max-width:42rem}
 @media(max-width:40rem){.baris{grid-template-columns:1fr;gap:.25rem}.masa li{grid-template-columns:4.5rem 1fr;gap:.75rem}}
+
+/* ===== Tema Premium: zamrud, gading, emas ===== */
+@view-transition{navigation:auto}
+:root{--hijau:#0b3b2e;--emas:#b8954f;--latar:#faf7ef;--lembut:#f1ecdf;--teks:#1c2a24;--garis:#0b3b2e1f;--bayang:0 1px 2px #0b3b2e0f,0 12px 32px -16px #0b3b2e40}
+body{font-family:Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.08}
+h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2}
+h3{font-size:1.35rem}
+.langkau{position:absolute;left:-999px}.langkau:focus{left:1rem;top:1rem;z-index:20;background:var(--latar);padding:.5rem 1rem}
+header{position:sticky;top:0;z-index:10;background:var(--latar);border-bottom:1px solid var(--garis)}
+.jenama img{width:2.75rem;height:2.75rem;object-fit:contain}
+nav details div{border-color:var(--garis);box-shadow:var(--bayang);border-radius:.9rem}
+.butang{background:#d5b673;transition:transform .2s,box-shadow .2s}.butang:hover{transform:translateY(-2px);box-shadow:var(--bayang)}
+#buka{margin-left:auto;background:var(--hijau);color:#fff;border:0;border-radius:2rem;padding:.4rem 1rem}
+.hero :focus-visible,footer :focus-visible{outline-color:#f0d695}
+article{background:#fffdf8;border:1px solid var(--garis);border-radius:1.25rem;box-shadow:var(--bayang)}
+html{scroll-padding-top:6rem}
+@media(max-width:56rem){header{justify-content:flex-start}#main-menu.buka{max-height:70vh;overflow-y:auto}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}@view-transition{navigation:none}}
+@media(max-width:56rem){header{gap:.5rem}.jenama{flex:1;min-width:0;font-size:.9rem;line-height:1.3}}

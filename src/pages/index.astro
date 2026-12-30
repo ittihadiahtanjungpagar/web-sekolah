@@ -11,25 +11,36 @@ const foto = u.gambar && u.gambar !== s.logo ? u.gambar : ''; // logo tidak dipa
 const pantas = [['Takwim','/takwim/'],['Muat Turun','/muat-turun/'],['Hal Ehwal Murid','/hem/'],['Hubungi','/hubungi/']];
 const buka = k.status === 'Dibuka';
 ---
-<Asas tajuk="Utama">
-<div class="hero"><div><h1>{s.moto}</h1><p>{u.pengenalan}</p><a class="butang" href={url('/profil/')}>Kenali sekolah kami</a></div>
-{foto && <img class="foto" src={url(foto)} alt={`Pemandangan ${s.nama}`}>}</div>
-<nav class="jubin" aria-label="Pautan pantas">{pantas.map(([t, p]) => <a href={url(p)}>{t}</a>)}</nav>
-{u.statistik?.length > 0 && <dl class="angka">{u.statistik.map(x => <div><dt>{x.tajuk}</dt><dd>{x.keterangan}</dd></div>)}</dl>}
+<Asas tajuk="Utama" huraian={u.pengenalan}>
+<div class={foto ? 'sinema berfoto' : 'sinema'} style={foto ? `--foto:url("${url(foto)}")` : undefined}>
+  <h1>{s.moto}</h1><p>{u.pengenalan}</p>
+  <div class="aksi"><a class="butang" href={url('/kemasukan/')}>{buka ? 'Daftar anak anda' : 'Maklumat kemasukan'}</a><a class="garis" href={url('/profil/')}>Kenali sekolah kami</a><a class="garis" href={`tel:${(s.telefon || '').replace(/[^\d+]/g, '')}`}>{s.telefon}</a></div>
+</div>
+<section aria-label="Sekilas sekolah"><div class="bento">
+  {u.statistik?.map((x, i) => <div class={`petak angka n${i}`}><strong>{x.keterangan}</strong><span>{x.tajuk}</span></div>)}
+  <a class="petak daftar" href={url('/kemasukan/')}><strong>{buka ? 'Kemasukan dibuka' : 'Kemasukan ditutup'}</strong><span>Lihat cara memohon →</span></a>
+  {pantas.map(([t, p]) => <a class="petak pautan" href={url(p)}><strong>{t}</strong><span aria-hidden="true">→</span></a>)}
+</div></section>
 {u.aliran?.length > 0 && <section class="rata"><h2>Aliran pengajian</h2><Kad senarai={u.aliran} /></section>}
-{berita.length > 0 && <section><h2>Berita terkini</h2><Kad senarai={berita} /></section>}
+{berita.length > 0 && <section class="rata"><h2>Berita terkini</h2><Kad senarai={berita} /></section>}
 {u.galeri?.length > 0 && <section><h2>Galeri aktiviti</h2><Kad senarai={u.galeri} /></section>}
-<section class="masuk"><h2>{buka ? 'Permohonan kemasukan dibuka' : 'Permohonan kemasukan ditutup buat masa ini'}</h2>
-<p>Pertanyaan: <a href={`tel:${(s.telefon || '').replace(/[^\d+]/g, '')}`}>{s.telefon}</a></p>
-<a class="butang" href={url('/kemasukan/')}>Maklumat kemasukan</a></section>
 </Asas>
 <style>
-  .foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .jubin { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; padding: 1.25rem max(1.25rem, calc((100% - 70rem) / 2)); background: var(--lembut); }
-  .jubin a { padding: .9rem; text-align: center; background: var(--latar); border-bottom: 3px solid var(--emas); border-radius: .5rem; font-weight: 800; }
-  .angka { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 1.5rem; margin: 0; padding: 2.5rem 1.25rem 0; text-align: center; }
-  .angka div { display: flex; flex-direction: column-reverse; }
-  .angka dd { margin: 0; font-size: clamp(1.5rem, 3.5vw, 2.25rem); font-weight: 800; color: var(--hijau); }
+  .sinema { min-height: min(78vh, 40rem); display: flex; flex-direction: column; justify-content: flex-end; padding: 5rem max(1.25rem, calc((100% - 70rem) / 2)) 4rem; color: #faf7ef;
+    background: radial-gradient(ellipse 60% 80% at 85% 10%, #1d6a50, transparent), #0b3b2e; }
+  .berfoto { background: linear-gradient(0deg, #06241cf2, #06241c59), var(--foto) center / cover; }
+  .sinema h1 { font-size: clamp(3rem, 9vw, 6.5rem); max-width: 12ch; margin: 0; }
+  .sinema p { max-width: 36rem; font-size: 1.1rem; }
+  .aksi { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+  .garis { font-weight: 800; text-underline-offset: .3em; }
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .petak { display: flex; flex-direction: column; justify-content: space-between; gap: .75rem; min-height: 8.5rem; padding: 1.35rem; border-radius: 1.25rem; background: #fffdf8; border: 1px solid var(--garis); box-shadow: var(--bayang); text-decoration: none; }
+  .petak strong { font: 600 1.5rem/1.15 Newsreader, Georgia, serif; }
+  .angka strong { font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--hijau); }
+  .daftar, .n0 { grid-column: span 2; }
+  .daftar { background: var(--hijau); color: #faf7ef; }
+  @media (min-width: 48.01rem) { .daftar { grid-row: span 2; } }
+  a.petak { transition: transform .2s; } a.petak:hover { transform: translateY(-3px); }
   .rata :global(.grid) { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-  .masuk { text-align: center; background: var(--lembut); }
+  @media (max-width: 48rem) { .bento { grid-template-columns: repeat(2, 1fr); } }
 </style>
